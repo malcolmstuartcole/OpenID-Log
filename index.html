@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenID-Log | Free Open-Source Due Diligence & Dual-Party Receipt</title>
+  <!-- Lightweight QR Code Generator (MIT License) -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pass: #16a34a;
+      --fail: #dc2626;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.4;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.3rem; margin: 0; }
+    .badge {
+      font-size: 0.7rem;
+      background: #0284c7;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pledge-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid #0284c7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: #e0f2fe;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    label:first-child { margin-top: 0; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-pass { background: var(--pass); color: #fff; }
+    .btn-fail { background: var(--fail); color: #fff; }
+    .btn-secondary {
+      background: #334155;
+      color: #fff;
+      width: 100%;
+      padding: 12px;
+      font-size: 0.9rem;
+    }
+    .receipt-box {
+      background: #0b1120;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+      text-align: center;
+    }
+    #qrcode {
+      display: inline-block;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .receipt-meta {
+      text-align: left;
+      font-size: 0.85rem;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+    .hash-text {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 8px;
+    }
+    .log-entry {
+      background: var(--card);
+      border-left: 4px solid var(--pass);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .log-entry.REFUSED { border-left-color: var(--fail); }
+    .verify-result {
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-weight: 600;
+      display: none;
+    }
+    .verify-ok { background: rgba(22, 163, 74, 0.2); border: 1px solid var(--pass); color: #86efac; }
+    .verify-err { background: rgba(220, 38, 38, 0.2); border: 1px solid var(--fail); color: #fca5a5; }
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>🛡️ OpenID-Log</h1>
+      <div style="font-size: 0.78rem; color: var(--muted);">Due Diligence &amp; Dual-Party Check Receipt</div>
+    </div>
+    <span class="badge">FREE • GNU AGPLv3</span>
+  </header>
+
+  <div class="pledge-banner">
+    <strong>🌍 Free Public Utility Pledge:</strong> Provided 100% free to help humanity. Zero personal data collected. Strictly prohibited from commercial paywalls, citizen tracking, or surveillance misuse.
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('logTab', this)">1. Record ID Check</button>
+    <button class="tab-btn" onclick="switchTab('auditTab', this)">2. Police / Audit Verify</button>
+  </div>
+
+  <!-- TAB 1: RECORD CHECK -->
+  <div id="logTab" class="panel active">
+    <div class="card">
+      <label>Venue / Premises Licence ID</label>
+      <input id="venueId" placeholder="e.g. PREM-LIC-SW1-042" value="PREM-LIC-001" />
+
+      <label>Staff Member ID / Initials</label>
+      <input id="staffId" placeholder="e.g. STAFF-04" value="STAFF-01" />
+
+      <label>Digital ID Method Checked (Live Visual Inspection Required)</label>
+      <select id="scheme">
+        <option value="POST_OFFICE_EASYID">Post Office EasyID (PASS)</option>
+        <option value="YOTI_DIGITAL_ID">Yoti Digital ID (PASS)</option>
+        <option value="ONEID">OneID</option>
+        <option value="OTHER_PASS_APP">Other Accredited Digital ID</option>
+      </select>
+
+      <label>Prior Receipt Ref (Optional — if chaining from an earlier venue check)</label>
+      <input id="priorRef" placeholder="e.g. CHK-8F92A1 (Leave blank if none)" />
+
+      <label>Refusal Reason (Only if Refusing)</label>
+      <select id="refusalReason">
+        <option value="NONE">N/A (ID Passed)</option>
+        <option value="UNDERAGE">Customer Underage</option>
+        <option value="SCREENSHOT_SUSPECTED">Suspected Screenshot / Non-Live App</option>
+        <option value="EXPIRED_OR_INVALID">Expired / Unrecognised App</option>
+        <option value="NO_ID_PROVIDED">Refused / Unable to Present ID</option>
+      </select>
+
+      <div class="action-grid">
+        <button class="btn btn-pass" onclick="createRecord('PASS')">✓ ID VERIFIED (PASS)</button>
+        <button class="btn btn-fail" onclick="createRecord('REFUSED')">✕ REFUSED (FAIL)</button>
+      </div>
+    </div>
+
+    <!-- DUAL-PARTY RECEIPT -->
+    <div id="receiptBox" class="receipt-box">
+      <div style="font-weight: 700; color: var(--accent); font-size: 1rem;">🧾 Dual-Party Verification Receipt</div>
+      <div style="font-size: 0.78rem; color: var(--muted);">Proof of live check • Does not replace live ID inspection</div>
+      <div id="qrcode"></div>
+      <div class="receipt-meta" id="receiptMeta"></div>
+      <div class="hash-text" id="receiptHash"></div>
+    </div>
+
+    <button class="btn btn-secondary" onclick="exportCSV()">⬇ Export Tamper-Evident Log (CSV)</button>
+
+    <h3 style="font-size: 0.95rem; margin: 18px 0 10px;">Recent Shift Log (Local Device)</h3>
+    <div id="logContainer"></div>
+  </div>
+
+  <!-- TAB 2: POLICE / LICENSING VERIFIER -->
+  <div id="auditTab" class="panel">
+    <div class="card">
+      <h3 style="margin-top: 0; font-size: 1rem;">Cryptographic Chain Verifier</h3>
+      <p style="font-size: 0.85rem; color: var(--muted);">
+        For Police, Trading Standards, or Licensing Officers: upload an exported <b>OpenID-Log CSV</b> file to verify that every timestamp and hash is mathematically intact and no entries were edited or deleted after the fact.
+      </p>
+      <input type="file" id="csvFileInput" accept=".csv" onchange="verifyCSV(event)" />
+      <div id="verifyResult" class="verify-result"></div>
+    </div>
+  </div>
+
+  <footer>
+    Zero Personal Data Stored (UK GDPR Compliant) • SHA-256 Hash-Chained Audit Trail<br>
+    Free Open-Source Public Utility (GNU AGPLv3) • Not for Commercial Paywall or Surveillance Use
+  </footer>
+
+  <script>
+    let records = JSON.parse(localStorage.getItem('openid_due_diligence_v2') || '[]');
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function computeSHA256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function createRecord(outcome) {
+      const venue = document.getElementById('venueId').value.trim().replace(/,/g, '') || 'UNKNOWN_VENUE';
+      const staff = document.getElementById('staffId').value.trim().replace(/,/g, '') || 'UNKNOWN_STAFF';
+      const scheme = document.getElementById('scheme').value;
+      const priorRef = document.getElementById('priorRef').value.trim().toUpperCase().replace(/,/g, '') || 'NONE';
+      const reason = outcome === 'PASS' ? 'NONE' : document.getElementById('refusalReason').value;
+      const timestamp = new Date().toISOString();
