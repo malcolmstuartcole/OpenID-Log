@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenID-Log | Printable A4 Bar & Shop Notice</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .toolbar {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .print-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .print-btn:hover { background: #0369a1; }
+
+    /* A4 Sheet Dimensions */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 18mm;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-banner {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .top-banner h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    .top-banner .subtitle {
+      color: #38bdf8;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .challenge-box {
+      border: 3px solid #dc2626;
+      background: #fef2f2;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .challenge-box h2 {
+      margin: 0 0 6px;
+      color: #b91c1c;
+      font-size: 1.45rem;
+    }
+    .challenge-box p {
+      margin: 0;
+      font-size: 1rem;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .info-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #0f172a;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 4px;
+      display: inline-block;
+    }
+    .info-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .info-card li { margin-bottom: 6px; }
+
+    .qr-section {
+      border: 2px dashed #64748b;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #f1f5f9;
+    }
+    #posterQr {
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .qr-text h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .qr-text p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .url-pill {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.82rem;
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .poster-footer {
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 12px;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .toolbar { display: none; }
+      .a4-page {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        min-height: auto;
+        padding: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print Notice / Save as PDF (A4)</button>
+  </div>
+
+  <div class="a4-page">
+    <div>
+      <div class="top-banner">
+        <h1>🛡️ DIGITAL ID VERIFICATION NOTICE</h1>
+        <div class="subtitle">Protected by OpenID-Log • Zero-Surveillance Due Diligence</div>
+      </div>
+
+      <div class="challenge-box">
+        <h2>CHALLENGE 25 &amp; LICENSING ACT DUE DILIGENCE</h2>
+        <p>
+          If you are lucky enough to look under 25, our staff will ask to inspect your valid ID before serving age-restricted goods. Every digital ID check at this venue is logged via <strong>OpenID-Log</strong>.
+        </p>
+      </div>
+
+      <div class="grid-two">
+        <div class="info-card">
+          <h3>👤 For Customers (100% Private)</h3>
+          <ul>
+            <li><strong>Zero Personal Data Stored:</strong> We never record your name, photo, date of birth, or address.</li>
+            <li><strong>Dual-Party Receipt:</strong> After your ID is checked, you may scan our staff screen to keep an anonymous cryptographic receipt of the check.</li>
+            <li><strong>No App Required:</strong> Works instantly with any phone camera.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>👮 For Licensing &amp; Police Officers</h3>
+          <ul>
+            <li><strong>Tamper-Evident Audit Trail:</strong> Every check is time-stamped (UTC) and locked in a SHA-256 cryptographic hash chain.</li>
+            <li><strong>Instant Verification:</strong> Exported CSV shift logs can be mathematically verified on-site to confirm zero altered or deleted entries.</li>
+            <li><strong>UK GDPR Compliant:</strong> Fully anonymous due diligence logbook.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div id="posterQr"></div>
+        <div class="qr-text">
+          <h3>Launch or Verify OpenID-Log</h3>
+          <p>
+            Staff, customers, and licensing officers can scan this QR code to open the free, open-source verification tool or inspect our public code and mission statement.
+          </p>
+          <div class="url-pill">https://github.io</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-footer">
+      <strong>OpenID-Log</strong> — Free Open-Source Public Utility (GNU AGPLv3) • Zero Surveillance • Zero Paywalls<br>
+      Co-designed by Malcolm Cole &amp; Google AI to protect honest workers, venues, and citizens alike.
+    </div>
+  </div>
+
+  <script>
+    new QRCode(document.getElementById("posterQr"), {
+      text: "https://github.io",
+      width: 130,
+      height: 130,
+      colorDark: "#0f172a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+
+</body>
+</html>
