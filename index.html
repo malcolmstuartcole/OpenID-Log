@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenID-Log | Free Open-Source Due Diligence & Dual-Party Receipt</title>
+  <title>OpenID-Log | Free Digital ID Check Logbook &amp; Dual-Party Receipt</title>
   <!-- Lightweight QR Code Generator (MIT License) -->
   <script src="https://cloudflare.com"></script>
   <style>
@@ -181,6 +181,7 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -188,30 +189,30 @@
   <header>
     <div>
       <h1>🛡️ OpenID-Log</h1>
-      <div style="font-size: 0.78rem; color: var(--muted);">Due Diligence &amp; Dual-Party Check Receipt</div>
+      <div style="font-size: 0.78rem; color: var(--muted);">Free Digital ID Check Logbook &amp; Dual-Party Receipt</div>
     </div>
     <span class="badge">FREE • GNU AGPLv3</span>
   </header>
 
   <div class="pledge-banner">
-    <strong>🌍 Free Public Utility Pledge:</strong> Provided 100% free to help humanity. Zero personal data collected. Strictly prohibited from commercial paywalls, citizen tracking, or surveillance misuse.
+    <strong>🌍 Free Public Tool Pledge:</strong> Provided 100% free to protect honest workers, venues &amp; customers. Zero personal details saved. Strictly banned from commercial paywalls, citizen tracking, or surveillance.
   </div>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('logTab', this)">1. Record ID Check</button>
-    <button class="tab-btn" onclick="switchTab('auditTab', this)">2. Police / Audit Verify</button>
+    <button class="tab-btn" onclick="switchTab('auditTab', this)">2. Police / Licensing Verify</button>
   </div>
 
   <!-- TAB 1: RECORD CHECK -->
   <div id="logTab" class="panel active">
     <div class="card">
-      <label>Venue / Premises Licence ID</label>
-      <input id="venueId" placeholder="e.g. PREM-LIC-SW1-042" value="PREM-LIC-001" />
+      <label>Pub / Shop Name or Licence Ref</label>
+      <input id="venueId" placeholder="e.g. THE-CROWN-SW1" value="VENUE-001" />
 
       <label>Staff Member ID / Initials</label>
       <input id="staffId" placeholder="e.g. STAFF-04" value="STAFF-01" />
 
-      <label>Digital ID Method Checked (Live Visual Inspection Required)</label>
+      <label>Phone ID App Checked (Must View Live App)</label>
       <select id="scheme">
         <option value="POST_OFFICE_EASYID">Post Office EasyID (PASS)</option>
         <option value="YOTI_DIGITAL_ID">Yoti Digital ID (PASS)</option>
@@ -219,16 +220,16 @@
         <option value="OTHER_PASS_APP">Other Accredited Digital ID</option>
       </select>
 
-      <label>Prior Receipt Ref (Optional — if chaining from an earlier venue check)</label>
+      <label>Earlier Check Receipt Ref (Optional — if checked earlier tonight)</label>
       <input id="priorRef" placeholder="e.g. CHK-8F92A1 (Leave blank if none)" />
 
-      <label>Refusal Reason (Only if Refusing)</label>
+      <label>Reason for Refusal (Only if Refusing)</label>
       <select id="refusalReason">
         <option value="NONE">N/A (ID Passed)</option>
-        <option value="UNDERAGE">Customer Underage</option>
-        <option value="SCREENSHOT_SUSPECTED">Suspected Screenshot / Non-Live App</option>
+        <option value="UNDERAGE">Customer Under 18</option>
+        <option value="SCREENSHOT_SUSPECTED">Suspected Screenshot / Not Live App</option>
         <option value="EXPIRED_OR_INVALID">Expired / Unrecognised App</option>
-        <option value="NO_ID_PROVIDED">Refused / Unable to Present ID</option>
+        <option value="NO_ID_PROVIDED">Refused / Unable to Show ID</option>
       </select>
 
       <div class="action-grid">
@@ -239,25 +240,25 @@
 
     <!-- DUAL-PARTY RECEIPT -->
     <div id="receiptBox" class="receipt-box">
-      <div style="font-weight: 700; color: var(--accent); font-size: 1rem;">🧾 Dual-Party Verification Receipt</div>
-      <div style="font-size: 0.78rem; color: var(--muted);">Proof of live check • Does not replace live ID inspection</div>
+      <div style="font-weight: 700; color: var(--accent); font-size: 1rem;">🧾 Dual-Party ID Check Receipt</div>
+      <div style="font-size: 0.78rem; color: var(--muted);">Proof of live check • Does not replace checking live ID</div>
       <div id="qrcode"></div>
       <div class="receipt-meta" id="receiptMeta"></div>
       <div class="hash-text" id="receiptHash"></div>
     </div>
 
-    <button class="btn btn-secondary" onclick="exportCSV()">⬇ Export Tamper-Evident Log (CSV)</button>
+    <button class="btn btn-secondary" onclick="exportCSV()">⬇ Export Challenge 25 Logbook (CSV)</button>
 
-    <h3 style="font-size: 0.95rem; margin: 18px 0 10px;">Recent Shift Log (Local Device)</h3>
+    <h3 style="font-size: 0.95rem; margin: 18px 0 10px;">Recent Shift Checks (Saved on This Device)</h3>
     <div id="logContainer"></div>
   </div>
 
   <!-- TAB 2: POLICE / LICENSING VERIFIER -->
   <div id="auditTab" class="panel">
     <div class="card">
-      <h3 style="margin-top: 0; font-size: 1rem;">Cryptographic Chain Verifier</h3>
+      <h3 style="margin-top: 0; font-size: 1rem;">Tamper-Proof Logbook Verifier</h3>
       <p style="font-size: 0.85rem; color: var(--muted);">
-        For Police, Trading Standards, or Licensing Officers: upload an exported <b>OpenID-Log CSV</b> file to verify that every timestamp and hash is mathematically intact and no entries were edited or deleted after the fact.
+        For Police, Trading Standards, or Licensing Officers: upload an exported <b>OpenID-Log CSV</b> file to check that every timestamp and digital signature is genuine and no entries were edited or deleted afterwards.
       </p>
       <input type="file" id="csvFileInput" accept=".csv" onchange="verifyCSV(event)" />
       <div id="verifyResult" class="verify-result"></div>
@@ -265,8 +266,8 @@
   </div>
 
   <footer>
-    Zero Personal Data Stored (UK GDPR Compliant) • SHA-256 Hash-Chained Audit Trail<br>
-    Free Open-Source Public Utility (GNU AGPLv3) • Not for Commercial Paywall or Surveillance Use
+    Zero Personal Data Stored (UK GDPR Safe) • SHA-256 Tamper-Proof Logbook<br>
+    <a href="about.html">Our Mission &amp; Collab</a> • <a href="poster.html">Print A4 Bar/Shop Notice</a> • Free Forever (GNU AGPLv3)
   </footer>
 
   <script>
@@ -290,5 +291,3 @@
       const staff = document.getElementById('staffId').value.trim().replace(/,/g, '') || 'UNKNOWN_STAFF';
       const scheme = document.getElementById('scheme').value;
       const priorRef = document.getElementById('priorRef').value.trim().toUpperCase().replace(/,/g, '') || 'NONE';
-      const reason = outcome === 'PASS' ? 'NONE' : document.getElementById('refusalReason').value;
-      const timestamp = new Date().toISOString();

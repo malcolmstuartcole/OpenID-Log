@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenID-Log | Printable A4 Bar & Shop Notice</title>
+  <title>OpenID-Log | Printable A4 Challenge 25 Bar &amp; Shop Notice</title>
   <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; }
@@ -21,19 +21,29 @@
       margin-bottom: 16px;
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .print-btn {
-      background: #0284c7;
-      color: #fff;
+    .btn {
       border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
+      padding: 12px 20px;
+      font-size: 0.95rem;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: background 0.15s;
+    }
+    .print-btn {
+      background: #0284c7;
+      color: #fff;
     }
     .print-btn:hover { background: #0369a1; }
+    .copy-btn {
+      background: #0f172a;
+      color: #fff;
+    }
+    .copy-btn:hover { background: #1e293b; }
 
     /* A4 Sheet Dimensions */
     .a4-page {
@@ -78,7 +88,7 @@
     .challenge-box h2 {
       margin: 0 0 6px;
       color: #b91c1c;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
     }
     .challenge-box p {
       margin: 0;
@@ -179,20 +189,22 @@
 <body>
 
   <div class="toolbar">
-    <button class="print-btn" onclick="window.print()">🖨️ Print Notice / Save as PDF (A4)</button>
+    <button class="btn print-btn" onclick="window.print()">🖨️ Print Notice / Save as PDF (A4)</button>
+    <button class="btn copy-btn" id="copyBtn" onclick="copyPageSource()">📋 Copy Poster HTML</button>
+    <button class="btn copy-btn" id="copyLinkBtn" onclick="copyLiveLink()">🔗 Copy Live Link</button>
   </div>
 
   <div class="a4-page">
     <div>
       <div class="top-banner">
-        <h1>🛡️ DIGITAL ID VERIFICATION NOTICE</h1>
-        <div class="subtitle">Protected by OpenID-Log • Zero-Surveillance Due Diligence</div>
+        <h1>🛡️ DIGITAL ID CHECK NOTICE</h1>
+        <div class="subtitle">Protected by OpenID-Log • Zero-Surveillance ID Logbook</div>
       </div>
 
       <div class="challenge-box">
-        <h2>CHALLENGE 25 &amp; LICENSING ACT DUE DILIGENCE</h2>
+        <h2>CHALLENGE 25 — PROOF OF AGE CHECKS</h2>
         <p>
-          If you are lucky enough to look under 25, our staff will ask to inspect your valid ID before serving age-restricted goods. Every digital ID check at this venue is logged via <strong>OpenID-Log</strong>.
+          If you are lucky enough to look under 25, our staff will ask to check valid ID before serving age-restricted goods. Every digital ID check at this venue is recorded in our tamper-proof <strong>OpenID-Log</strong> book.
         </p>
       </div>
 
@@ -200,18 +212,18 @@
         <div class="info-card">
           <h3>👤 For Customers (100% Private)</h3>
           <ul>
-            <li><strong>Zero Personal Data Stored:</strong> We never record your name, photo, date of birth, or address.</li>
-            <li><strong>Dual-Party Receipt:</strong> After your ID is checked, you may scan our staff screen to keep an anonymous cryptographic receipt of the check.</li>
-            <li><strong>No App Required:</strong> Works instantly with any phone camera.</li>
+            <li><strong>Zero Personal Details Saved:</strong> We never record your name, photo, date of birth, or address.</li>
+            <li><strong>Dual-Party Receipt:</strong> After your phone ID is checked, you can scan our staff screen to keep your own anonymous digital receipt of the check.</li>
+            <li><strong>No App Needed:</strong> Works straight away with any phone camera.</li>
           </ul>
         </div>
 
         <div class="info-card">
           <h3>👮 For Licensing &amp; Police Officers</h3>
           <ul>
-            <li><strong>Tamper-Evident Audit Trail:</strong> Every check is time-stamped (UTC) and locked in a SHA-256 cryptographic hash chain.</li>
-            <li><strong>Instant Verification:</strong> Exported CSV shift logs can be mathematically verified on-site to confirm zero altered or deleted entries.</li>
-            <li><strong>UK GDPR Compliant:</strong> Fully anonymous due diligence logbook.</li>
+            <li><strong>Tamper-Proof Record:</strong> Every check is time-stamped (UTC) and locked in a SHA-256 digital signature chain.</li>
+            <li><strong>Instant On-Site Check:</strong> Exported CSV shift logs can be verified immediately on-site to confirm zero altered or deleted entries.</li>
+            <li><strong>UK GDPR Safe:</strong> Fully anonymous Challenge 25 logbook.</li>
           </ul>
         </div>
       </div>
@@ -219,9 +231,9 @@
       <div class="qr-section">
         <div id="posterQr"></div>
         <div class="qr-text">
-          <h3>Launch or Verify OpenID-Log</h3>
+          <h3>Open or Verify OpenID-Log</h3>
           <p>
-            Staff, customers, and licensing officers can scan this QR code to open the free, open-source verification tool or inspect our public code and mission statement.
+            Staff, customers, and licensing officers can scan this QR code to open the free, open-source ID check logbook or inspect our public code and mission.
           </p>
           <div class="url-pill">https://github.io</div>
         </div>
@@ -229,8 +241,8 @@
     </div>
 
     <div class="poster-footer">
-      <strong>OpenID-Log</strong> — Free Open-Source Public Utility (GNU AGPLv3) • Zero Surveillance • Zero Paywalls<br>
-      Co-designed by Malcolm Cole &amp; Google AI to protect honest workers, venues, and citizens alike.
+      <strong>OpenID-Log</strong> — Free Open-Source Public Tool (GNU AGPLv3) • Zero Surveillance • Zero Paywalls<br>
+      Co-designed by Malcolm Cole &amp; Google AI to protect honest workers, venues, and customers alike.
     </div>
   </div>
 
@@ -243,6 +255,23 @@
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.H
     });
+
+    function copyPageSource() {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      navigator.clipboard.writeText(fullHtml).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.innerText = "✓ Copied HTML!";
+        setTimeout(() => btn.innerText = "📋 Copy Poster HTML", 2000);
+      });
+    }
+
+    function copyLiveLink() {
+      navigator.clipboard.writeText("https://github.io").then(() => {
+        const btn = document.getElementById("copyLinkBtn");
+        btn.innerText = "✓ Link Copied!";
+        setTimeout(() => btn.innerText = "🔗 Copy Live Link", 2000);
+      });
+    }
   </script>
 
 </body>
