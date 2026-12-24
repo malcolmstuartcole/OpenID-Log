@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenID-Log | Free Digital ID Check Logbook &amp; Dual-Party Receipt</title>
-  <!-- Lightweight QR Code Generator (MIT License) -->
   <script src="https://cloudflare.com"></script>
   <style>
     :root {
@@ -123,6 +122,14 @@
       width: 100%;
       padding: 12px;
       font-size: 0.9rem;
+    }
+    .btn-fb {
+      background: #1877F2;
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 0.88rem;
     }
     .receipt-box {
       background: #0b1120;
@@ -247,6 +254,7 @@
       <div id="qrcode"></div>
       <div class="receipt-meta" id="receiptMeta"></div>
       <div class="hash-text" id="receiptHash"></div>
+      <button class="btn btn-fb" onclick="shareToFacebook()">📢 Share Anonymous Receipt to Facebook (Optional)</button>
     </div>
 
     <button class="btn btn-secondary" onclick="exportCSV()">⬇ Export Challenge 25 Logbook (CSV)</button>
@@ -292,5 +300,3 @@
 
     async function createRecord(outcome) {
       const venue = document.getElementById('venueId').value.trim().replace(/,/g, '') || 'UNKNOWN_VENUE';
-      const staff = document.getElementById('staffId').value.trim().replace(/,/g, '') || 'UNKNOWN_STAFF';
-      const scheme = document.getElementById('scheme').value;
